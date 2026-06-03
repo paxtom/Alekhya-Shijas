@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V. Alekhya Reddy — Media & Communications Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --ink-soft: #4a4540;
+    --ink-muted: #8a847e;
+    --sand: #f7f4ef;
+    --sand-deep: #ede8df;
+    --terracotta: #c4613a;
+    --terracotta-pale: #f5ede8;
+    --gold: #b8922a;
+    --gold-pale: #faf3e0;
+    --border: rgba(26,23,20,0.12);
+    --radius: 4px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 8rem 4rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--terracotta);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+  .tag {
+    padding: 0.35rem 1rem;
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    background: white;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+  }
+  .hero-right {
+    background: var(--sand-deep);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-graphic {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-circles {
+    position: relative;
+    width: 340px; height: 340px;
+  }
+  .circle-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.5px solid rgba(196,97,58,0.25);
+  }
+  .circle-ring:nth-child(1) { inset: 0; }
+  .circle-ring:nth-child(2) { inset: 30px; border-color: rgba(196,97,58,0.4); }
+  .circle-ring:nth-child(3) { inset: 60px; background: var(--terracotta-pale); border: none; }
+  .hero-initials {
+    position: absolute;
+    inset: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    color: var(--terracotta);
+    font-weight: 400;
+    font-style: italic;
+  }
+  .hero-float-badge {
+    position: absolute;
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.8rem;
+  }
+  .hero-float-badge:nth-of-type(1) { bottom: 28%; left: 5%; }
+  .hero-float-badge:nth-of-type(2) { top: 28%; right: 5%; }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--terracotta);
+    display: block;
+    line-height: 1;
+  }
+  .badge-lbl { color: var(--ink-muted); font-size: 0.72rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    border-bottom: 0.5px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+  }
+  h2 em { font-style: italic; color: var(--terracotta); }
+
+  /* ── ABOUT ── */
+  .about-section { background: white; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+  .about-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-key {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .detail-val { font-size: 0.95rem; color: var(--ink-soft); }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--terracotta); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: var(--terracotta-pale);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+  .skill-card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .skill-list {
+    list-style: none;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 2;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-section { background: var(--sand); }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 6px; bottom: 0;
+    width: 0.5px;
+    background: var(--border);
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 2rem;
+    padding-bottom: 3.5rem;
+    position: relative;
+  }
+  .exp-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--terracotta);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .exp-dot.current {
+    background: var(--terracotta);
+  }
+  .exp-content {}
+  .exp-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.4rem;
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+  .exp-company {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .exp-bullets li {
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 0.7rem;
+    top: 0.3rem;
+  }
+
+  /* ── WORK ── */
+  .work-section { background: white; }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .work-card {
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: pointer;
+  }
+  .work-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--terracotta);
+  }
+  .work-card-thumb {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card-thumb.yt { background: #fff5f2; }
+  .work-card-thumb.ig { background: #fff8f2; }
+  .work-card-thumb.mkt { background: #f2f8ff; }
+  .work-card-meta {
+    padding: 1.4rem 1.6rem;
+    background: white;
+  }
+  .work-card-cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.4rem;
+  }
+  .work-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .work-card-desc {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  .work-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--terracotta);
+    text-decoration: none;
+    margin-top: 0.9rem;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .work-cta:hover { border-color: var(--terracotta); }
+  .work-cta::after { content: '↗'; font-size: 0.7rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  .ach-section { background: var(--sand-deep); }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .ach-item {
+    background: white;
+    padding: 1.6rem;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+  }
+  .ach-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .ach-item h4 {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+  .ach-item p { font-size: 0.8rem; color: var(--ink-muted); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+  }
+  .contact-section h2 { color: white; }
+  .contact-section h2 em { color: var(--terracotta); }
+  .contact-section .section-label { color: rgba(255,255,255,0.5); }
+  .contact-tagline {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin: 1rem auto 3rem;
+    font-weight: 300;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.4);
+  }
+  .contact-link.primary {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+  .contact-link.primary:hover { background: #b5562f; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeUp 0.7s both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.65s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid, .skills-grid, .ach-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">V. Alekhya Reddy</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0; padding-top: 80px;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">MRes Media & Communications — Portfolio</div>
+    <h1>V. Alekhya<br><em>Reddy</em></h1>
+    <p class="hero-subtitle">Digital media strategist, on-screen anchor, and performance marketer with 4+ years of agency experience building campaigns that move audiences at scale.</p>
+    <div class="hero-tags">
+      <span class="tag">Performance Marketing</span>
+      <span class="tag">Video Production</span>
+      <span class="tag">On-Screen Anchoring</span>
+      <span class="tag">SEO Strategy</span>
+      <span class="tag">Social Media</span>
+      <span class="tag">Brand Communication</span>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">4+</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <span class="stat-num">1M+</span>
+        <div class="stat-label">YouTube Views</div>
+      </div>
+      <div>
+        <span class="stat-num">6+</span>
+        <div class="stat-label">Brands Managed</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="hero-circles">
+        <div class="circle-ring"></div>
+        <div class="circle-ring"></div>
+        <div class="circle-ring"></div>
+        <div class="hero-initials">AR</div>
+      </div>
+    </div>
+    <div class="hero-float-badge">
+      <span class="badge-num">8.37</span>
+      <span class="badge-lbl">CGPA · Osmania University</span>
+    </div>
+    <div class="hero-float-badge">
+      <span class="badge-num">Best Actor</span>
+      <span class="badge-lbl">Flick Fest 2022 · Short Film</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Who I Am</div>
+        <h2>About <em>Me</em></h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a Digital Marketing and Media Communications professional based in Hyderabad, India, with four years of progressive agency experience across performance marketing, brand strategy, video production, and on-screen presenting.</p>
+        <p>My career began at the intersection of storytelling and data — editing entertainment content for Sakshi Digital's YouTube channel while simultaneously anchoring on-screen. Multiple videos under my editorship surpassed one million views, which gave me early, concrete evidence that the gap between creative instinct and measurable audience impact is bridgeable.</p>
+        <p>Today, as Account Manager at Rabbit Digital & Associate Advertising, I independently manage integrated campaigns for three major clients spanning FMCG, healthcare, and construction materials — from strategy through to performance reporting. My work is rooted in a belief that great communication is always both art and evidence.</p>
+        <p>The Master of Research in Media and Communication is the natural next step — not away from practice, but deeper into understanding why and how media works at the systemic level.</p>
+      </div>
+      <div class="about-aside">
+        <div class="detail-row">
+          <span class="detail-key">Degree Programme</span>
+          <span class="detail-val">MRes Media & Communications</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Undergraduate</span>
+          <span class="detail-val">BA Mass Communication & Journalism, Osmania University · CGPA 8.37</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Current Role</span>
+          <span class="detail-val">Account Manager — Rabbit Digital & Associate Advertising, Hyderabad</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Languages</span>
+          <span class="detail-val">Telugu (Native) · English (Fluent) · Hindi (Conversational)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Email</span>
+          <span class="detail-val">alekhyaaa13@gmail.com</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Location</span>
+          <span class="detail-val">Hyderabad, Telangana, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--sand);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Capabilities</div>
+        <h2>Skills &amp; <em>Tools</em></h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📣</div>
+        <h3>Performance Marketing</h3>
+        <ul class="skill-list">
+          <li>Meta Ads (Facebook & Instagram)</li>
+          <li>Google Ads (Search, Display, YouTube)</li>
+          <li>A/B Testing & Audience Segmentation</li>
+          <li>Retargeting & ROAS Optimisation</li>
+          <li>Email Marketing</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <h3>Video & Creative Production</h3>
+        <ul class="skill-list">
+          <li>Adobe Premiere Pro</li>
+          <li>After Effects</li>
+          <li>Adobe Photoshop & Lightroom</li>
+          <li>On-Screen Anchoring & Script Writing</li>
+          <li>Video Direction & Pacing</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔍</div>
+        <h3>SEO & Digital Strategy</h3>
+        <ul class="skill-list">
+          <li>YouTube SEO (Title, Tags, Description)</li>
+          <li>SEMrush & Keyword Research</li>
+          <li>Content Strategy & Calendars</li>
+          <li>Influencer & Brand Partnerships</li>
+          <li>Social Listening</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Analytics & Reporting</h3>
+        <ul class="skill-list">
+          <li>Google Analytics</li>
+          <li>YouTube Studio</li>
+          <li>Meta Business Suite</li>
+          <li>Hootsuite</li>
+          <li>Monthly Performance Reporting</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Design & Content</h3>
+        <ul class="skill-list">
+          <li>Canva</li>
+          <li>Thumbnail & Graphic Design</li>
+          <li>Brand Identity & Visual Communication</li>
+          <li>Logo & Brochure Design</li>
+          <li>Gemini AI (content tools)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <h3>Strategy & Communication</h3>
+        <ul class="skill-list">
+          <li>Integrated Campaign Planning</li>
+          <li>Client Relationship Management</li>
+          <li>Media Talking Points & Briefing</li>
+          <li>Brand Voice & Messaging</li>
+          <li>Executive Communications</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Career</div>
+        <h2>Work <em>Experience</em></h2>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot current"></div>
+        <div class="exp-content">
+          <div class="exp-date">Nov 2025 – Present</div>
+          <div class="exp-title">Account Manager</div>
+          <div class="exp-company">Rabbit Digital & Associate Advertising · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Independently manage end-to-end integrated digital marketing for Freedom Oil (FMCG), MYK LATICRETE (construction materials), and Ankura Hospital (healthcare)</li>
+            <li>Plan, launch, and optimise Meta Ads campaigns including A/B testing, retargeting, and ROAS optimisation</li>
+            <li>Manage Google Ads (Search, Display, YouTube) — keyword research, ad copy, budget allocation, conversion tracking</li>
+            <li>Prepare monthly performance reports using Google Analytics, Meta Business Suite, and SEMrush</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-date">Aug 2024 – Nov 2025</div>
+          <div class="exp-title">Video Editor, On-Screen Anchor & SEO Specialist</div>
+          <div class="exp-company">Sakshi Media — Sakshi Digital (YouTube) · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Anchored entertainment and lifestyle content for Sakshi Digital's YouTube channel; multiple videos surpassed 1 million views</li>
+            <li>Edited end-to-end using Adobe Premiere Pro and After Effects — raw footage to final published content</li>
+            <li>Developed comprehensive YouTube SEO strategies — keyword research, title optimisation, tag structuring</li>
+            <li>Produced thumbnails and graphics in Photoshop to maximise click-through rates</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-date">Mar 2024 – Jun 2024</div>
+          <div class="exp-title">Social Media & Digital Marketing Executive</div>
+          <div class="exp-company">Rabbit Digital Branding Solutions · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Managed social media accounts for multiple clients across Instagram, Facebook, and LinkedIn</li>
+            <li>Developed content calendars, created graphics and captions, maintained brand consistency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-date">Jul 2023 – Feb 2024</div>
+          <div class="exp-title">Social Media Manager & Performance Marketing Specialist</div>
+          <div class="exp-company">Wingman BrandWorks · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Ran end-to-end Meta and Google Ads campaigns; negotiated influencer partnerships</li>
+            <li>Implemented social listening tools to monitor brand sentiment and adjust strategy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-date">Feb 2023 – May 2023</div>
+          <div class="exp-title">Digital Marketing Specialist</div>
+          <div class="exp-company">Halftone Systems · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Managed Meta Ads and Google Ads accounts — tracking pixels, conversion events, performance reporting</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-date">May 2022 – Feb 2023</div>
+          <div class="exp-title">Digital Marketing & Graphic Designer</div>
+          <div class="exp-company">Onewindow Oversees · Hyderabad</div>
+          <ul class="exp-bullets">
+            <li>Designed social media graphics, logos, and brochures; managed Meta Ads campaigns</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="work-section" id="work">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Portfolio</div>
+        <h2>Selected <em>Work</em></h2>
+      </div>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-card-thumb yt" style="flex-direction:column; gap: 0.5rem;">
+          <span style="font-size:2.5rem;">▶</span>
+          <span style="font-size:0.75rem; color:#c4613a; letter-spacing:0.1em; text-transform:uppercase;">YouTube</span>
+        </div>
+        <div class="work-card-meta">
+          <div class="work-card-cat">Sakshi Digital — Entertainment & Lifestyle</div>
+          <div class="work-card-title">On-Screen Anchoring & Video Editing</div>
+          <p class="work-card-desc">Scripted, presented, and edited lifestyle content for Sakshi Digital's YouTube channel. Multiple videos exceeded 1 million views through strong audience retention editing and SEO-optimised publishing.</p>
+          <a class="work-cta" href="https://youtu.be/v-32s-aRpzk" target="_blank">View on YouTube</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-thumb ig" style="flex-direction:column; gap: 0.5rem;">
+          <span style="font-size:2.5rem;">📱</span>
+          <span style="font-size:0.75rem; color:#c4613a; letter-spacing:0.1em; text-transform:uppercase;">Instagram</span>
+        </div>
+        <div class="work-card-meta">
+          <div class="work-card-cat">Freedom Healthy Oil — FMCG Campaign</div>
+          <div class="work-card-title">Integrated Social Media & Paid Campaigns</div>
+          <p class="work-card-desc">Full-funnel campaign management across Meta Ads and organic content — audience segmentation, creative briefing, performance reporting, and brand voice development for a leading FMCG brand.</p>
+          <a class="work-cta" href="https://www.instagram.com/freedomhealthyoil" target="_blank">View Brand Page</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-thumb mkt" style="flex-direction:column; gap: 0.5rem;">
+          <span style="font-size:2.5rem;">🏥</span>
+          <span style="font-size:0.75rem; color:#c4613a; letter-spacing:0.1em; text-transform:uppercase;">Healthcare</span>
+        </div>
+        <div class="work-card-meta">
+          <div class="work-card-cat">Ankura Hospital — Healthcare Communication</div>
+          <div class="work-card-title">Digital Strategy & Healthcare Content</div>
+          <p class="work-card-desc">End-to-end digital campaign strategy for Ankura Hospital including Google Ads, Meta Ads, content strategy, and performance reporting — translating clinical messaging into audience-appropriate communication.</p>
+          <a class="work-cta" href="https://www.instagram.com/ankurahospitals" target="_blank">View Brand Page</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-thumb" style="background:#f2f5f0; flex-direction:column; gap: 0.5rem;">
+          <span style="font-size:2.5rem;">🏗</span>
+          <span style="font-size:0.75rem; color:#c4613a; letter-spacing:0.1em; text-transform:uppercase;">B2B</span>
+        </div>
+        <div class="work-card-meta">
+          <div class="work-card-cat">MYK LATICRETE — B2B Digital</div>
+          <div class="work-card-title">B2B Content & Performance Marketing</div>
+          <p class="work-card-desc">Managed digital strategy and paid performance for a specialist construction materials brand — adapting technical product messaging for social media audiences and optimising for qualified lead generation.</p>
+          <a class="work-cta" href="https://www.instagram.com/myklaticreteindia" target="_blank">View Brand Page</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- YouTube reel links -->
+    <div style="margin-top: 3rem; padding: 2rem; border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--sand);">
+      <div class="section-label" style="margin-bottom: 1rem;">Additional YouTube Work — Sakshi Digital</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+        <a href="https://youtu.be/8S9lF1fEMB0" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 2</a>
+        <a href="https://youtu.be/e3xBiLD9DZE" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 3</a>
+        <a href="https://youtu.be/nwaNdiy2h80" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 4</a>
+        <a href="https://youtu.be/TDM9hfCkeac" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 5</a>
+        <a href="https://youtu.be/KELY6IfONAw" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 6</a>
+        <a href="https://youtu.be/Fz-f-zESyIk" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 7</a>
+        <a href="https://youtu.be/ERqatcK1LGI" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 8</a>
+        <a href="https://youtu.be/TJiJEBQcrFk" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 9</a>
+        <a href="https://youtu.be/jyd3-WwT3rQ" target="_blank" class="work-cta" style="border: 0.5px solid var(--border); padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.8rem; color: var(--ink-soft); text-decoration: none;">▶ Episode 10</a>
+      </div>
+      <div style="margin-top: 1.2rem; font-size: 0.8rem; color: var(--ink-muted);">Instagram reels from client accounts also available upon request.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="ach-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Recognitions</div>
+        <h2>Achievements &amp; <em>Awards</em></h2>
+      </div>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-item">
+        <div class="ach-icon">🏆</div>
+        <h4>Best Actor Award — Flick Fest 2022</h4>
+        <p>Jupiter Academy of Audio Visual Communications · Short Film: Transformation</p>
+      </div>
+      <div class="ach-item">
+        <div class="ach-icon">🎬</div>
+        <h4>Third Best Film — Flick Fest 2022</h4>
+        <p>Production team member · Short Film: Transformation</p>
+      </div>
+      <div class="ach-item">
+        <div class="ach-icon">📹</div>
+        <h4>1M+ YouTube Views</h4>
+        <p>Multiple videos as editor & on-screen anchor at Sakshi Digital</p>
+      </div>
+      <div class="ach-item">
+        <div class="ach-icon">🏐</div>
+        <h4>State Volleyball — Third Place</h4>
+        <p>State Youth Inter District Championship 2018–19 · Telangana Volleyball Association</p>
+      </div>
+      <div class="ach-item">
+        <div class="ach-icon">🎓</div>
+        <h4>Filmmaking Certification</h4>
+        <p>Villa Marie Degree College in association with Jupiter Academy · 2021–22</p>
+      </div>
+      <div class="ach-item">
+        <div class="ach-icon">🌱</div>
+        <h4>Community Service Recognition</h4>
+        <p>Certificate of Appreciation · STARS Society for community outreach, Begumpet, Hyderabad · 2021</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's <em>Connect</em></h2>
+    <p class="contact-tagline">Open to conversations about the MRes programme, research collaboration, or media communications opportunities.</p>
+    <div class="contact-links">
+      <a class="contact-link primary" href="mailto:alekhyaaa13@gmail.com">Email Me</a>
+      <a class="contact-link" href="https://linkedin.com/in/alekhya-reddy" target="_blank">LinkedIn</a>
+      <a class="contact-link" href="https://www.instagram.com/alekhya_tales" target="_blank">@alekhya_tales</a>
+    </div>
+    <p style="margin-top: 3rem; font-size: 0.75rem; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-transform: uppercase;">MRes Media & Communications — Portfolio 2025</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
